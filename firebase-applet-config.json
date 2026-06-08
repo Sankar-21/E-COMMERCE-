@@ -1,0 +1,10 @@
+{
+  "projectId": "hackwithgpt",
+  "appId": "1:708090193387:web:affbc2a9fcce7e0d9de5ae",
+  "apiKey": "AIzaSyCDLOdJhjnxVvmszmsJ9tFeL4UmIsZL8hc",
+  "authDomain": "hackwithgpt.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-c64d2753-1640-4829-bdfc-f27a67b0da69",
+  "storageBucket": "hackwithgpt.firebasestorage.app",
+  "messagingSenderId": "708090193387",
+  "measurementId": ""
+}

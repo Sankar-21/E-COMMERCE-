@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with roles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Email address" },
+        "role": { "type": "string", "enum": ["admin", "customer"], "description": "Role of the user" },
+        "name": { "type": "string", "description": "Display name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["email", "role", "name", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Store product details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "stock": { "type": "integer", "description": "Available stock quantity" },
+        "image": { "type": "string", "description": "Product image URL" },
+        "category": { "type": "string", "description": "Product category" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "stock", "image", "category", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing purchased products",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID of the user who made the order" },
+        "customerEmail": { "type": "string", "description": "Email of the customer" },
+        "customerName": { "type": "string", "description": "Name of the customer" },
+        "items": { "type": "array", "description": "List of ordered items" },
+        "total": { "type": "number", "description": "Total purchase price" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"], "description": "Order delivery status" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerEmail", "customerName", "items", "total", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles with identities"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Product details"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Store customer orders"
+    }
+  }
+}
